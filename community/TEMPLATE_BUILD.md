@@ -52,3 +52,8 @@ frame_generator = xess
 
 ### Qué NO funcionó (no repetir)
 - `<Ajuste que causó crash, stutter, artefactos o pérdida de FPS>`
+
+## 7. Mods probados
+| Mod / Herramienta | Versión | Estado (`✅` / `⚠️` / `❌`) | Notas |
+| :--- | :--- | :--- | :--- |
+| `<Nombre del mod>` | `<versión>` | `<✅ / ⚠️ / ❌>` | `<Si funcionó, atajo, o si causó crash/conflictos>` |

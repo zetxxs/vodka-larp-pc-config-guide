@@ -2,6 +2,11 @@
 
 Primer perfil de referencia del repositorio, probado en sesiones reales comparando **LarpCity**, **Xiaohu** y **Vodka**.
 
+> *Tarjetas visuales generadas con IA a partir de los ajustes reales y métricas medidas en este equipo:*
+>
+> ![Configuración Vodka v0.7.3](../assets/rtx-3060-12gb-ryzen-3900x/vodka-settings-card.jpg)
+> ![Rendimiento FPS y Changelog](../assets/rtx-3060-12gb-ryzen-3900x/fps-changelog-card.jpg)
+
 ---
 
 ## 1. Especificaciones del PC
@@ -145,3 +150,13 @@ vrs_enabled = on
 - **`DLSS Preset M` en SR estándar:** mete más carga y artefactos en Ampere (RTX 30) que el Preset `E`.
 - **`nvapi_cvv = on`:** innecesario en Windows 11 con ReBAR, donde ya funciona `D3D12 GPU_UPLOAD` nativo.
 - **`$env:LARP_NO_TEARING = '1'`:** rompe VRR/G-Sync/FreeSync en 165 Hz.
+
+## 7. Mods probados
+
+| Mod / Herramienta | Versión | Estado | Notas en este hardware |
+| :--- | :--- | :--- | :--- |
+| **WorldSmith Trainer VI** | `v2026.12.11` | ✅ Estable | Funciona en Vodka, LarpCity y Xiaohu (`F8` / `RB + Cruceta Izquierda`). Colocar solo en `mods\` (en Vodka dejar `DLL_Loader\dlls\` vacío para no duplicar). *Nota: el repo original en GitHub fue eliminado (404).* |
+| **VI-DLL-Loader (`winmm.dll` proxy)** | `v0.1.0` | ✅ Estable | Proxy limpio de 23 funciones hacia `System32\winmm.dll`. Ya no hace falta para WorldSmith en Vodka `v0.7.x` porque `mods\` lo carga directo. |
+| **VI-Ultrawide** | Integrado en Vodka | ✅ Integrado | Viene dentro de `vodka.exe` para monitores 21:9 / 32:9. En 16:9 dejar apagado (`ultrawide: false`). |
+| **Universal MFG-Unlocker + Streamline** | `v1.7.3` | ❌ Descartado en RTX 3060 | Causó frame times `>100 ms` (~9 FPS) en RTX 3060 12 GB por buffers extra y competencia de VRAM/cómputo. Recomendado solo en RTX 40+. |
+| **OptiScaler** | `0.9.5+` | ℹ️ No necesario en Vodka | Vodka ya integra `frame_generator = xess` directamente sin necesitar proxy `dxgi.dll`. |

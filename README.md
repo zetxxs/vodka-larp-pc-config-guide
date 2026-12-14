@@ -451,7 +451,26 @@ vrs_enabled = on
 
 ---
 
-## 10. Comunidad: sube tu PC y Changelog
+## 10. Resumen visual de referencia y Mods probados
+
+### Tarjetas visuales del perfil de referencia (`RTX 3060 12 GB + Ryzen 9 3900X`)
+> *Infografías generadas con IA a partir de los ajustes reales y métricas medidas en Vodka `v0.7.3`:*
+
+![Configuración Vodka v0.7.3](./community/assets/rtx-3060-12gb-ryzen-3900x/vodka-settings-card.jpg)
+![Rendimiento FPS y Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/fps-changelog-card.jpg)
+
+### Mods probados (compatibilidad verificada)
+| Mod / Herramienta | Versión | Estado | Notas y reglas para evitar fallos |
+| :--- | :--- | :--- | :--- |
+| **WorldSmith Trainer VI** | `v2026.12.11` | ✅ Estable | Funciona en Vodka, LarpCity y Xiaohu (`F8` / `RB + Cruceta Izquierda`). Colocar el `.dll` solo en `mods\`; en Vodka dejar `DLL_Loader\dlls\` vacío para no cargarlo dos veces. *(Repo original eliminado / 404).* |
+| **VI-DLL-Loader (`winmm.dll` proxy)** | `v0.1.0` | ✅ Estable | Proxy limpio de 23 funciones hacia `System32\winmm.dll`. En Vodka `v0.7.x` ya no es necesario para WorldSmith porque `mods\` lo carga directo. |
+| **VI-Ultrawide** | Integrado en Vodka | ✅ Integrado | Viene integrado dentro de `vodka.exe` para 21:9 / 32:9. En monitores 16:9 dejar `ultrawide: false`. |
+| **Universal MFG-Unlocker + Streamline** | `v1.7.3` | ⚠️ Depende de GPU | Útil en **RTX 40** (`3x–6x`). En **RTX 3060 12 GB** causó frame times `>100 ms` (~9 FPS); ahí conviene usar `XeSS FG 2x` o `FSR FG 2x`. |
+| **OptiScaler** | `0.9.5+` | ℹ️ Opcional | Útil en **LarpCity** si quieres XeFG vía Streamline en RTX 20/30. En **Vodka** no hace falta porque ya trae `frame_generator = xess`. |
+
+---
+
+## 11. Comunidad: sube tu PC y Changelog
 
 ¿Probaste esta guía en tu PC (NVIDIA, AMD o Intel, gama baja, media o alta)? Comparte tus resultados y tu **changelog** (qué cambiaste, qué funcionó y qué falló) para ayudar a otros jugadores y a sus IAs:
 

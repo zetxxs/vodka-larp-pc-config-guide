@@ -116,6 +116,17 @@ body:
     validations:
       required: false
 
+  - type: textarea
+    id: mods_tested
+    attributes:
+      label: "Mods / Trainers probados (opcional)"
+      description: "Indica qué mods o herramientas probaste (ej. WorldSmith, VI-Ultrawide, MFG-Unlocker, OptiScaler, VISE) y si funcionaron o dieron problemas."
+      placeholder: |
+        - WorldSmith Trainer VI v2026.12.11 → Estable en mods\
+        - MFG-Unlocker → Descartado por frame times altos en RTX 3060
+    validations:
+      required: false
+
   - type: checkboxes
     id: confirm
     attributes:
