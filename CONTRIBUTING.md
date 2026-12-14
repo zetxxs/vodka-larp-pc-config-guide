@@ -36,3 +36,4 @@ Tienes **2 formas** de subir tu configuración y tu changelog de pruebas:
 - **NO** subas archivos originales del juego, ejecutables (`.exe`) ni librerías (`.dll` / `.asi`).
 - **NO** dejes rutas privadas con tu nombre de usuario (reemplaza `C:\Users\<tu_usuario>\...` por `<USUARIO>` o `<RUTA_DEL_JUEGO>`).
 - Sé honesto con los FPS base (sin Frame Generation) y con los problemas que encontraste: saber **qué NO funciona** ahorra horas a los demás.
+- **Moderación automática:** este repositorio usa un bot de GitHub Actions que cierra o elimina automáticamente reportes/comentarios con enlaces de descarga del juego, nombres comerciales protegidos, spam, binarios o PRs que modifiquen archivos protegidos.

@@ -1,0 +1,233 @@
+name: "Moderación automática de la comunidad"
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+  pull_request_target:
+    types: [opened, edited, synchronize]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  moderate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Moderar Issues, Comentarios y PRs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const actor = context.actor;
+
+            // El dueño del repositorio siempre puede editar sin restricciones
+            if (actor === owner) {
+              core.info(`Actor ${actor} es el propietario del repo; omitiendo moderación.`);
+              return;
+            }
+
+            // Patrones DMCA / marcas registradas (construidos dinámicamente)
+            const trademarkPatterns = [
+              new RegExp('g\\s*t\\s*a\\s*(6|vi)', 'i'),
+              new RegExp('grand\\s+' + 'theft', 'i'),
+              new RegExp('r[o0]ck' + 'star', 'i'),
+              new RegExp('vice\\s*' + 'city', 'i')
+            ];
+
+            // Patrones de piratería / enlaces sospechosos / acortadores
+            const piracyOrSpamPatterns = [
+              /magnet:\?/i,
+              /\btorrent\b/i,
+              /\bfitgirl\b/i,
+              /\bdodi\b/i,
+              /mediafire\.com/i,
+              /mega\.nz/i,
+              /gofile\.io/i,
+              /1fichier\.com/i,
+              /pixeldrain\.com/i,
+              /descargar\s+(el\s+)?juego/i,
+              /download\s+(the\s+)?game/i,
+              /\bcrack(ed|s)?\b/i,
+              /bit\.ly\//i,
+              /tinyurl\.com\//i,
+              /\bt\.me\//i,
+              /shorturl\.at\//i
+            ];
+
+            const trustedHostRegex = /^https?:\/\/(github\.com\/(skuza-oss|larpcity|larpxiaohu|NVIDIA|NVIDIA-RTX|optiscaler|dashdogy|outcome|zetxxs)\/|git\.gtahub\.st\/|developer\.microsoft\.com\/)/i;
+            const executableExtRegex = /\.(exe|dll|asi|bat|cmd|ps1|sh|msi|scr|rar|7z|zip)(\?.*)?$/i;
+
+            function checkPolicy(text) {
+              const content = text || '';
+              for (const rx of trademarkPatterns) {
+                if (rx.test(content)) {
+                  return 'Mención de nombres comerciales o marcas protegidas por derechos de autor.';
+                }
+              }
+              for (const rx of piracyOrSpamPatterns) {
+                if (rx.test(content)) {
+                  return 'Enlace o referencia a descargas no permitidas, piratería o acortadores de spam.';
+                }
+              }
+              const urls = content.match(/https?:\/\/[^\s)>\]]+/gi) || [];
+              for (const url of urls) {
+                if (executableExtRegex.test(url) && !trustedHostRegex.test(url)) {
+                  return `Enlace directo a archivo ejecutable/comprimido fuera de fuentes oficiales (${url}).`;
+                }
+              }
+              return null;
+            }
+
+            function hasPrivateWindowsPath(text) {
+              const matches = (text || '').match(/[A-Za-z]:\\Users\\([^\\\s\r\n/]+)/gi) || [];
+              for (const m of matches) {
+                const userPart = m.split('\\')[2] || '';
+                if (!/^<.*>$|^tu_usuario$|^usuario$|^user$/i.test(userPart)) {
+                  return true;
+                }
+              }
+              return false;
+            }
+
+            // 1. Moderación de COMENTARIOS
+            if (context.eventName === 'issue_comment') {
+              const comment = context.payload.comment;
+              const violation = checkPolicy(comment.body);
+              if (violation) {
+                await github.rest.issues.deleteComment({
+                  owner,
+                  repo,
+                  comment_id: comment.id
+                });
+                core.info(`Comentario #${comment.id} eliminado: ${violation}`);
+              }
+              return;
+            }
+
+            // 2. Moderación de ISSUES
+            if (context.eventName === 'issues') {
+              const issue = context.payload.issue;
+              const fullText = `${issue.title}\n${issue.body || ''}`;
+              const violation = checkPolicy(fullText);
+
+              if (violation) {
+                await github.rest.issues.addLabels({
+                  owner, repo, issue_number: issue.number,
+                  labels: ['blocked-policy']
+                });
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issue.number,
+                  body: `🤖 **Moderación automática:** Este reporte fue cerrado y bloqueado por incumplir las normas del repositorio.\n\n- **Motivo:** ${violation}\n\nPor favor, evita nombres comerciales protegidos, enlaces a archivos del juego o binarios de terceros.`
+                });
+                await github.rest.issues.update({
+                  owner, repo, issue_number: issue.number,
+                  state: 'closed',
+                  state_reason: 'not_planned'
+                });
+                await github.rest.issues.lock({
+                  owner, repo, issue_number: issue.number,
+                  lock_reason: 'off-topic'
+                });
+                return;
+              }
+
+              const body = issue.body || '';
+              const looksFormatted = body.length >= 60 && (/###\s+/m.test(body) || /GPU|CPU|Launcher/i.test(body));
+              if (!looksFormatted) {
+                await github.rest.issues.addLabels({
+                  owner, repo, issue_number: issue.number,
+                  labels: ['needs-format']
+                });
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issue.number,
+                  body: `🤖 **Moderación automática:** Este issue no sigue el formato mínimo del formulario.\n\nPor favor, abre un nuevo reporte usando el formulario oficial **"Reportar PC, Configuración y Changelog"** para que podamos evaluarlo.`
+                });
+                await github.rest.issues.update({
+                  owner, repo, issue_number: issue.number,
+                  state: 'closed',
+                  state_reason: 'not_planned'
+                });
+                return;
+              }
+
+              if (hasPrivateWindowsPath(fullText)) {
+                await github.rest.issues.addLabels({
+                  owner, repo, issue_number: issue.number,
+                  labels: ['needs-privacy-edit']
+                });
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issue.number,
+                  body: `🤖 **Aviso de privacidad:** Detectamos una ruta de Windows con tu nombre de usuario (\`C:\\Users\\...\`). Te recomendamos editar tu reporte y reemplazarlo por \`<USUARIO>\` para proteger tu privacidad.`
+                });
+              }
+
+              if (context.payload.action === 'opened') {
+                await github.rest.issues.addLabels({
+                  owner, repo, issue_number: issue.number,
+                  labels: ['ready-for-review']
+                });
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issue.number,
+                  body: `🤖 ¡Gracias por tu reporte! Pasó las verificaciones automáticas y quedó marcado como \`ready-for-review\` para añadirse a la matriz comunitaria.`
+                });
+              }
+              return;
+            }
+
+            // 3. Moderación de PULL REQUESTS (pull_request_target sin checkout)
+            if (context.eventName === 'pull_request_target') {
+              const pr = context.payload.pull_request;
+              const fullText = `${pr.title}\n${pr.body || ''}`;
+              const violation = checkPolicy(fullText);
+
+              const files = await github.paginate(github.rest.pulls.listFiles, {
+                owner, repo, pull_number: pr.number
+              });
+
+              const forbiddenExt = /\.(exe|dll|asi|bat|cmd|ps1|sh|zip|rar|7z|rpf|xvd|bin|msi)$/i;
+              const allowedPath = /^(community\/|presets\/|README\.md$|CONTRIBUTING\.md$)/;
+
+              let fileViolation = null;
+              for (const f of files) {
+                if (forbiddenExt.test(f.filename)) {
+                  fileViolation = `Archivo binario o ejecutable no permitido: \`${f.filename}\`.`;
+                  break;
+                }
+                if (!allowedPath.test(f.filename)) {
+                  fileViolation = `Ruta protegida o fuera de \`community/\` / \`presets/\`: \`${f.filename}\`.`;
+                  break;
+                }
+              }
+
+              const finalReason = violation || fileViolation;
+              if (finalReason) {
+                await github.rest.issues.addLabels({
+                  owner, repo, issue_number: pr.number,
+                  labels: ['blocked-policy']
+                });
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: pr.number,
+                  body: `🤖 **Moderación automática:** Este Pull Request fue cerrado automáticamente.\n\n- **Motivo:** ${finalReason}\n\nSolo se aceptan aportes en \`community/\`, \`presets/\`, \`README.md\` o \`CONTRIBUTING.md\` sin binarios ni marcas registradas.`
+                });
+                await github.rest.pulls.update({
+                  owner, repo, pull_number: pr.number,
+                  state: 'closed'
+                });
+                return;
+              }
+
+              if (context.payload.action === 'opened') {
+                await github.rest.issues.addLabels({
+                  owner, repo, issue_number: pr.number,
+                  labels: ['ready-for-review']
+                });
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: pr.number,
+                  body: `🤖 **Moderación automática:** PR verificado (solo rutas permitidas, sin binarios ni contenido bloqueado). Listo para revisión.`
+                });
+              }
+            }
