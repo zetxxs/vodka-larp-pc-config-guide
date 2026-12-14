@@ -1,0 +1,38 @@
+{
+  "paths": {
+    "gameDir": "<RUTA_DEL_JUEGO>",
+    "larpExe": "<CARPETA_VODKA>\\vodka.exe",
+    "dataDir": "<CARPETA_DATOS_VODKA>\\data",
+    "cacheDir": "<CARPETA_DATOS_VODKA>\\cache",
+    "bindings": "",
+    "shaderReplace": ""
+  },
+  "launch": {
+    "console": "series-s",
+    "resolution": "default",
+    "skipIntro": true,
+    "streamBudget": null,
+    "cardBudget": null,
+    "keptMipsMb": null,
+    "dlssPreset": "E",
+    "dlssInt8": "m-perf",
+    "rt": "hardware",
+    "mipBias": -0.5,
+    "subrenderWorkers": 8,
+    "lazyPipelines": false,
+    "perfOverlay": false,
+    "hidePipelineBanner": false,
+    "autoMinimize": true,
+    "gameLanguage": "auto",
+    "ultrawide": false,
+    "allowTearing": true,
+    "vsync": false,
+    "asyncCompute": true,
+    "weatherFix": true,
+    "dsTriggers": false,
+    "dsHaptics": false,
+    "dstorageCacheGb": null,
+    "useMfgUnlocker": false,
+    "mfgUnlocker": ""
+  }
+}

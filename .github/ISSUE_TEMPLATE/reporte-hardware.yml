@@ -1,0 +1,125 @@
+name: "Reportar PC, Configuración y Changelog"
+description: "Comparte tu hardware, ajustes probados, FPS y qué funcionó o falló para ayudar a armar guías para todo tipo de PCs y gráficas."
+title: "[Hardware] <GPU> + <CPU> — <Launcher>"
+labels: ["hardware-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar a la comunidad. Con tu reporte (o el que genere tu IA) otros usuarios con una PC similar sabrán qué configuración funciona mejor y qué errores evitar.
+        **Por favor, no incluyas rutas con tu nombre de usuario ni archivos del juego o DLLs.**
+
+  - type: input
+    id: gpu
+    attributes:
+      label: "GPU, VRAM y versión de driver"
+      description: "Indica el modelo exacto, cantidad de VRAM y versión del driver."
+      placeholder: "Ej: RTX 3060 12 GB — Driver 621.47 (o RX 7800 XT 16 GB — Adrenalin 25.x)"
+    validations:
+      required: true
+
+  - type: input
+    id: cpu
+    attributes:
+      label: "CPU y núcleos/hilos"
+      description: "Modelo exacto del procesador y si sabes cuántos núcleos/hilos tiene."
+      placeholder: "Ej: AMD Ryzen 5 5600 (6C/12T) o Intel Core i5-12400F"
+    validations:
+      required: true
+
+  - type: input
+    id: ram_storage
+    attributes:
+      label: "RAM, almacenamiento y memoria virtual (pagefile.sys)"
+      description: "Cantidad de RAM, si el juego y la caché están en el mismo SSD o en discos separados (NVMe/SATA/HDD) y tamaño del pagefile."
+      placeholder: "Ej: 24 GB DDR4-3200 | Juego y caché en SSD NVMe separado del SO | Pagefile 32–48 GB en SSD"
+    validations:
+      required: true
+
+  - type: input
+    id: monitor_os
+    attributes:
+      label: "Monitor y Sistema Operativo"
+      description: "Resolución nativa, tasa de refresco (Hz) y versión de Windows o Linux."
+      placeholder: "Ej: 1920x1080 @ 165 Hz | Windows 11 26H2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: launcher
+    attributes:
+      label: "Launcher usado"
+      options:
+        - Vodka
+        - Xiaohu
+        - LarpCity
+        - Otro
+    validations:
+      required: true
+
+  - type: input
+    id: launcher_version
+    attributes:
+      label: "Versión exacta del launcher y perfil de consola"
+      placeholder: "Ej: Vodka v0.7.3 — perfil series-s"
+    validations:
+      required: true
+
+  - type: textarea
+    id: fps_results
+    attributes:
+      label: "Rendimiento observado (FPS, frame time y VRAM)"
+      description: "Cuenta cuántos FPS base tienes (sin FG) y con Frame Generation, tanto en ciudad densa como en zonas abiertas."
+      placeholder: |
+        - Ciudad densa: ~22-24 FPS base / ~45-48 FPS con XeSS FG 2x (o ~65 con MVFG 3x)
+        - Zonas ligeras: ~28-30 FPS base
+        - Uso de VRAM: ~7.5 GB / 12 GB
+    validations:
+      required: true
+
+  - type: textarea
+    id: config_used
+    attributes:
+      label: "Configuración usada (launcher-config.json / settings.ini / user.ps1 / victory-settings.txt)"
+      description: "Pega tus ajustes (borrando rutas con tu usuario de Windows)."
+      placeholder: |
+        ```ini
+        [picture]
+        frame_rate = 60
+        upscaler = dlss
+        upscaler_mode = quality
+        frame_generation = 2x
+        frame_generator = xess
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: changelog_worked
+    attributes:
+      label: "Changelog — Qué probaste y SÍ funcionó"
+      description: "Lista cronológica de cambios que hiciste y la mejora real que notaste."
+      placeholder: |
+        - [14/12/2026] Actualicé a Vodka v0.7.3 y subí subrenderWorkers a 8 → mejoró la estabilidad en ciudad.
+        - [13/12/2026] Bajé crowd_density y traffic_density a 0.25 → gané +4 FPS base en centro.
+    validations:
+      required: true
+
+  - type: textarea
+    id: changelog_failed
+    attributes:
+      label: "Qué NO funcionó / Problemas encontrados (opcional)"
+      description: "Crashes, tirones, parpadeos, errores de audio o ajustes que empeoraron el rendimiento."
+      placeholder: |
+        - Poner rt = "off" en Vodka quemó la iluminación interior.
+        - MFGUnlocker con Streamline dio frame times >100 ms.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Verificación antes de enviar"
+      options:
+        - label: "Confirmo que NO estoy subiendo archivos del juego, DLLs, ejecutables ni rutas privadas con mi nombre de usuario."
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Ver matriz de PCs y gráficas verificadas"
+    url: "https://github.com/zetxxs/vodka-larp-pc-config-guide/blob/main/community/README.md"
+    about: "Consulta configuraciones ya probadas por la comunidad según tu GPU y CPU."
+  - name: "Cómo contribuir por Pull Request"
+    url: "https://github.com/zetxxs/vodka-larp-pc-config-guide/blob/main/CONTRIBUTING.md"
+    about: "Instrucciones para añadir tu perfil y changelog directamente en community/builds/."
