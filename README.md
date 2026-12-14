@@ -1,3 +1,5 @@
+**Español** · [English](./README.en.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Italiano](./README.it.md) · [Русский](./README.ru.md) · [简体中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Türkçe](./README.tr.md) · [Polski](./README.pl.md)
+
 # Guía de Configuración PC: Vodka · LarpCity · Xiaohu
 
 > **Guía modular lista para usar con tu IA** (o paso a paso) y optimizar la capa de compatibilidad **Xbox Series (`1.0.2.1`)** en cualquier PC Windows (gama baja, media o alta — NVIDIA, AMD e Intel).
@@ -13,6 +15,8 @@
 1. **Pásale este enlace a tu IA de confianza** y dile si quieres configurarlo desde cero o si ya tienes un launcher instalado.
 2. **La IA detecta tu PC (o te hace un cuestionario rápido solo la primera vez)** siguiendo [Protocolo para tu IA](./docs/GUIA_IA.md): si no sabes dónde está instalado el juego o qué discos tienes, dile *"búscalo tú"* y ella lo localiza en modo solo lectura.
 3. **Al terminar, tu IA te crea `REPORTE_MI_PC.md`:** pégalo en 1 clic en **[Subir reporte `.md` de tu IA](https://github.com/zetxxs/vodka-larp-pc-config-guide/issues/new?template=subir-md-ia.yml)** para que lo revisemos y sumemos tu PC y changelog a la guía comunitaria.
+
+> *Nota multilingüe:* Cualquier IA puede leer las guías técnicas de `docs/` y responderte en tu propio idioma.
 
 ---
 
