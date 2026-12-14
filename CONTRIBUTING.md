@@ -2,31 +2,30 @@
 
 ¡Gracias por ayudar a construir una guía real para **todo tipo de PCs y tarjetas gráficas** (NVIDIA, AMD e Intel, desde 8 GB VRAM hasta gama entusiasta)!
 
-Tienes **2 formas** de subir tu configuración y tu changelog de pruebas:
+Tienes **3 formas** de subir tu configuración y tu changelog de pruebas:
 
 ---
 
-## Opción 1: Formulario web en GitHub (sin usar Git — 2 minutos)
+## Opción 1 (La más rápida): Subir el `.md` que generó tu IA
+
+1. Cuando termines de configurar y probar el juego con tu IA, pídele que genere tu archivo `REPORTE_MI_PC.md` siguiendo [community/TEMPLATE_BUILD.md](./community/TEMPLATE_BUILD.md) (sin rutas privadas ni nombres comerciales protegidos).
+2. Entra aquí: **[Subir reporte `.md` generado por tu IA](https://github.com/zetxxs/vodka-larp-pc-config-guide/issues/new?template=subir-md-ia.yml)**
+3. Pega todo el contenido de `REPORTE_MI_PC.md` y envíalo. Nosotros lo revisamos y actualizamos la tabla comunitaria.
+
+---
+
+## Opción 2: Formulario web campo por campo (sin usar IA ni Git)
 
 1. Entra al formulario: **[Reportar PC, Configuración y Changelog](https://github.com/zetxxs/vodka-larp-pc-config-guide/issues/new?template=reporte-hardware.yml)**
-2. Rellena tus datos:
-   - GPU, VRAM y driver
-   - CPU, RAM y almacenamiento (SSD/HDD y `pagefile.sys`)
-   - Launcher y versión (`Vodka`, `Xiaohu` o `LarpCity`)
-   - FPS medidos (base y con Frame Generation)
-   - Tu `launcher-config.json` / `settings.ini` / `user.ps1` / `victory-settings.txt`
-   - **Tu Changelog:** qué cambios probaste, qué **sí funcionó** y qué **no funcionó**.
-3. Envía el Issue. Con esos reportes se irán añadiendo perfiles verificados a `community/builds/` y a la tabla principal.
-
-> **Tip:** Si estás configurando el juego con una **IA**, pídele: *"Genera mi reporte con `community/TEMPLATE_BUILD.md` usando mi hardware real y sin rutas privadas para subirlo a GitHub."*
+2. Rellena tu GPU, CPU, RAM/discos, launcher, FPS medidos, configuración, mods probados y tu changelog (qué **sí funcionó** y qué **no funcionó**).
 
 ---
 
-## Opción 2: Pull Request directo (para usuarios con Git o IAs)
+## Opción 3: Pull Request directo (para usuarios con Git)
 
 1. Haz un fork del repositorio y crea una rama nueva (`git checkout -b build/mi-gpu-mi-cpu`).
 2. Copia `community/TEMPLATE_BUILD.md` a `community/builds/<gpu>-<cpu>.md` (ejemplo: `rx-7800-xt-ryzen-7600.md`).
-3. Rellena todas las secciones incluyendo tu **Changelog de pruebas**.
+3. Rellena todas las secciones incluyendo tu **Changelog de pruebas** y **Mods probados**.
 4. Añade una fila con tu PC y enlace en `community/README.md` bajo la sección correspondiente (NVIDIA, AMD o Intel/Gama Entrada).
 5. Abre un Pull Request.
 

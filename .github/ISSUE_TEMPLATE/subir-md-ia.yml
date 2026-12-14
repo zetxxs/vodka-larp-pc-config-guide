@@ -1,0 +1,29 @@
+name: "Subir reporte .md generado por tu IA (1 solo pegar)"
+description: "Si tu IA te creó el archivo REPORTE_MI_PC.md, pégalo completo aquí en un solo paso para que lo revisemos y actualicemos la guía comunitaria."
+title: "[Reporte IA] <GPU> + <CPU> — <Launcher>"
+labels: ["hardware-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¿Tu IA ya configuró tu PC y generó el archivo `REPORTE_MI_PC.md`? Solo pega su contenido completo aquí abajo.
+        Nosotros lo revisamos y actualizamos la tabla comunitaria para ayudar a otros con un PC parecido al tuyo.
+
+  - type: textarea
+    id: report_md
+    attributes:
+      label: "Contenido completo de tu REPORTE_MI_PC.md"
+      description: "Abre tu archivo REPORTE_MI_PC.md, copia todo y pégalo aquí (asegúrate de que no tenga rutas con tu usuario de Windows)."
+      placeholder: |
+        # Perfil de Hardware: RTX 4060 8 GB + Ryzen 5 5600
+        ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: "Verificación antes de enviar"
+      options:
+        - label: "Confirmo que NO incluye archivos del juego, DLLs, nombres comerciales protegidos ni rutas privadas con mi usuario de Windows."
+          required: true
