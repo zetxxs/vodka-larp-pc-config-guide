@@ -38,8 +38,8 @@
 
 > Infografiki wygenerowane przez AI na podstawie rzeczywistych ustawień i pomiarów w **Vodka `v0.7.3`** (`1080p 165 Hz`):
 
-![Konfiguracja Vodka v0.7.3](./community/assets/rtx-3060-12gb-ryzen-3900x/vodka-settings-card.jpg)
-![Wydajność FPS i Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/fps-changelog-card.jpg)
+![Konfiguracja Vodka v0.7.3](./community/assets/rtx-3060-12gb-ryzen-3900x/pl/vodka-settings-card.png)
+![Wydajność FPS i Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/pl/fps-changelog-card.png)
 
 👉 **[Zobacz pełny profil, pliki konfiguracyjne i przetestowane mody tego PC](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**
 

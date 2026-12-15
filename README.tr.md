@@ -38,8 +38,8 @@
 
 > **Vodka `v0.7.3`** (`1080p 165 Hz`) üzerindeki gerçek ayarlar ve ölçülen değerlerle yapay zeka tarafından oluşturulmuş infografikler:
 
-![Vodka v0.7.3 Ayarları](./community/assets/rtx-3060-12gb-ryzen-3900x/vodka-settings-card.jpg)
-![FPS ve Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/fps-changelog-card.jpg)
+![Vodka v0.7.3 Ayarları](./community/assets/rtx-3060-12gb-ryzen-3900x/tr/vodka-settings-card.png)
+![FPS ve Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/tr/fps-changelog-card.png)
 
 👉 **[Bu PC'nin tam profilini, config dosyalarını ve test edilen modlarını görüntüle](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**
 

@@ -38,8 +38,8 @@
 
 > 基于 **Vodka `v0.7.3`**（`1080p 165 Hz`）真实设置与实测数据生成的 AI 信息图：
 
-![Vodka v0.7.3 配置卡片](./community/assets/rtx-3060-12gb-ryzen-3900x/vodka-settings-card.jpg)
-![帧率与更新日志卡片](./community/assets/rtx-3060-12gb-ryzen-3900x/fps-changelog-card.jpg)
+![Vodka v0.7.3 配置卡片](./community/assets/rtx-3060-12gb-ryzen-3900x/zh-CN/vodka-settings-card.png)
+![帧率与更新日志卡片](./community/assets/rtx-3060-12gb-ryzen-3900x/zh-CN/fps-changelog-card.png)
 
 👉 **[查看该配置的完整参数、设置文件与已测 Mod](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**
 

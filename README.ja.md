@@ -38,8 +38,8 @@
 
 > **Vodka `v0.7.3`**（`1080p 165 Hz`）の実測設定と計測データをもとにAIが作成したインフォグラフィック：
 
-![Vodka v0.7.3 設定カード](./community/assets/rtx-3060-12gb-ryzen-3900x/vodka-settings-card.jpg)
-![FPS・Changelogカード](./community/assets/rtx-3060-12gb-ryzen-3900x/fps-changelog-card.jpg)
+![Vodka v0.7.3 設定カード](./community/assets/rtx-3060-12gb-ryzen-3900x/ja/vodka-settings-card.png)
+![FPS・Changelogカード](./community/assets/rtx-3060-12gb-ryzen-3900x/ja/fps-changelog-card.png)
 
 👉 **[このPCの完全プロファイル・設定ファイル・検証済みModを見る](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**
 

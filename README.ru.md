@@ -38,8 +38,8 @@
 
 > Инфографика от ИИ на основе реальных настроек и замеров в **Vodka `v0.7.3`** (`1080p 165 Гц`):
 
-![Настройки Vodka v0.7.3](./community/assets/rtx-3060-12gb-ryzen-3900x/vodka-settings-card.jpg)
-![FPS и Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/fps-changelog-card.jpg)
+![Настройки Vodka v0.7.3](./community/assets/rtx-3060-12gb-ryzen-3900x/ru/vodka-settings-card.png)
+![FPS и Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/ru/fps-changelog-card.png)
 
 👉 **[Открыть полный профиль, конфиги и список проверенных модов](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**
 
