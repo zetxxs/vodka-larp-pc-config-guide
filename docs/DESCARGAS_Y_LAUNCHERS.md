@@ -43,12 +43,14 @@
 | **Soporte AMD / Intel** | Experimental (RDNA 2+) | Muy afinado (incluye **Anti-Lag 2**) | Integrado (FSR 2x / MVFG) |
 | **Ultrawide (21:9 / 32:9)** | Integrado (VI-Ultrawide) | Configurable | Manual / mods |
 
-### Recomendación rápida
-- **PC estándar o bueno con NVIDIA RTX (o monitor Ultrawide):** empieza por **Vodka**.
-- **PC con 8 GB VRAM, 16 GB RAM o GPU AMD Radeon:** **Xiaohu** o **Vodka** (con perfil conservador).
-- **Si quieres MVFG 3x–6x sin usar MFG-Unlocker en RTX 20/30:** **LarpCity** o **Xiaohu**.
+### Recomendación rápida (NVIDIA vs AMD)
+- **NVIDIA GeForce RTX (o monitor Ultrawide):** empieza por **Vodka `v0.7.7`** usando el preset [`presets/vodka/nvidia/`](../presets/vodka/nvidia/). *(Si quieres `MVFG 3x–6x` en RTX 20/30 sin MFG-Unlocker, usa **LarpCity** o **Xiaohu**).*
+- **AMD Radeon (RDNA 2/3/4):** **Xiaohu** (incluye **Anti-Lag 2**) o **Vodka `v0.7.7`** usando el preset [`presets/vodka/amd/`](../presets/vodka/amd/).
+- **PC ajustado (8 GB VRAM / 16 GB RAM):** **Xiaohu** (`PLAY_16GB.cmd` / `Mode 7`) o **Vodka** con perfil conservador.
 
-> **Novedades clave de Vodka `v0.7.3` (recomendado):**
-> - Incluye hotfix para tiles oscuros `16×16` en RTX 40, descompresión BCPack `2×` más rápida, planificación de CPU por demanda (`PriorityMode::Demand` + `WORKER_QUANTUM=1`) que reduce la latencia *p99*, y el fix de estabilidad de audio SMT (`#416`).
-> - Asigna automáticamente valores por defecto según hilos de CPU en `subrenderWorkers`: `6` (≤12 hilos), `7` (14 hilos), `8` (≥16 hilos).
-> - Añade soporte opcional/experimental de **DLSS 5 Neural Rendering** en todas las RTX (RTX 50 nativo NGX; RTX 20/30/40 mediante loader `openNR` verificado por SHA-256 desde *Get Runtimes*, requiere driver NVIDIA `610.88+`, apagado por defecto).
+> **Novedades clave de Vodka `v0.7.7` (recomendado):**
+> - **Memoria y GPU:** slabs reutilizables de 4 MiB, compactación automática de BLAS en NVIDIA, mejoras de streaming al conducir rápido y hotfix para tiles oscuros `16×16`.
+> - **CPU y fluidez:** compilación PGO, planificador *Dynamic LPT* (portado de `larp-more-better`) + planificación por demanda (`subrenderWorkers`: `6` ≤12 hilos, `7` en 14 hilos, `8` ≥16 hilos) y fix de audio SMT.
+> - **Clima y utilidades:** incluye `rainFix` (corrige lluvia en mundo abierto), indicador `Limiter:` en `F9`/`F10` para ver si limita CPU o GPU, y tecla `F11` para ocultar alertas de rendimiento.
+> - **Opciones experimentales (dejar apagadas en gama media):** *DLSS 5 Neural Rendering* (`openNR`, requiere driver `610.88+`) y *NVIDIA Reflex 2 Frame Warp* (incompatible/bloqueado en Vodka cuando usas `XeSS FG` o `FSR FG`).
+> - **Nota en `v0.7.7`:** el launcher puede mostrar un falso positivo de checksum en `shader-replace` ([issue #3733](https://github.com/skuza-oss/vodka/issues/3733)) aunque los 183 archivos estén completos; no reinstalar ni aplicar workarounds.

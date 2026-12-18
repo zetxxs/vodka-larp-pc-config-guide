@@ -4,7 +4,7 @@
 
 > **Guía modular lista para usar con tu IA** (o paso a paso) y optimizar la capa de compatibilidad **Xbox Series (`1.0.2.1`)** en cualquier PC Windows (gama baja, media o alta — NVIDIA, AMD e Intel).
 
-![Vodka v0.7.3](https://img.shields.io/badge/Launcher%20Principal-Vodka%20v0.7.3-4C00FF?style=flat-square)
+![Vodka v0.7.7](https://img.shields.io/badge/Launcher%20Principal-Vodka%20v0.7.7-4C00FF?style=flat-square)
 ![Moderación](https://img.shields.io/badge/Comunidad-Moderaci%C3%B3n%20Autom%C3%A1tica-22C55E?style=flat-square)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT-825CDB?style=flat-square)
 
@@ -25,18 +25,18 @@
 | Sección | Qué vas a encontrar adentro | Link directo |
 | :--- | :--- | :--- |
 | **Protocolo para tu IA** | Cuestionario de primera vez, detección automática en PC, reglas de oro y generación de `REPORTE_MI_PC.md` | [docs/GUIA_IA.md](./docs/GUIA_IA.md) |
-| **Descargas y Launchers** | Links oficiales (Vodka, LarpCity, Xiaohu, runtimes), comparativa y novedades de Vodka `v0.7.3` | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
-| **Perfiles y Windows** | `pagefile.sys` en SSD, `nv-profile`, audio sin cortes y ajustes exactos para PC gama baja, media, alta, AMD e Intel | [docs/PERFILES_Y_WINDOWS.md](./docs/PERFILES_Y_WINDOWS.md) |
-| **Diccionario de Ajustes** | Para qué sirve cada opción de `launcher-config.json` y `settings.ini`, atajos (`F9`/`F10`/`F7`) y rutas de `saves` | [docs/DICCIONARIO_AJUSTES.md](./docs/DICCIONARIO_AJUSTES.md) |
-| **Mods Probados y Errores** | Mods verificados (WorldSmith, VI-DLL-Loader, VI-Ultrawide, MFG-Unlocker, OptiScaler) y trampas que NO debes repetir | [docs/MODS_Y_ERRORES.md](./docs/MODS_Y_ERRORES.md) |
-| **Plantillas Vodka** | Archivos base listos para copiar y adaptar: `launcher-config.example.json` y `settings.example.ini` | [presets/vodka/](./presets/vodka/) |
+| **Descargas y Launchers** | Links oficiales (Vodka, LarpCity, Xiaohu, runtimes), comparativa y novedades de Vodka `v0.7.7` | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
+| **Perfiles y Windows** | `pagefile.sys` en SSD, `nv-profile`, audio sin cortes y perfiles separados para **NVIDIA**, **AMD** e Intel | [docs/PERFILES_Y_WINDOWS.md](./docs/PERFILES_Y_WINDOWS.md) |
+| **Diccionario de Ajustes** | Para qué sirve cada opción de `launcher-config.json` y `settings.ini`, atajos (`F9`/`F10`/`F11`/`F7`) y rutas de `saves` | [docs/DICCIONARIO_AJUSTES.md](./docs/DICCIONARIO_AJUSTES.md) |
+| **Mods Probados y Errores** | Mods verificados (WorldSmith `v2026.12.17`, VI-DLL-Loader, VI-Ultrawide, MFG-Unlocker, OptiScaler) y trampas que NO debes repetir | [docs/MODS_Y_ERRORES.md](./docs/MODS_Y_ERRORES.md) |
+| **Plantillas Vodka (NVIDIA / AMD)** | Presets separados para **NVIDIA** (`presets/vodka/nvidia/`) y **AMD** (`presets/vodka/amd/`) | [presets/vodka/](./presets/vodka/) |
 | **Comunidad y Changelogs** | Matriz real de PCs y gráficas probadas por la comunidad con sus changelogs | [community/README.md](./community/README.md) |
 
 ---
 
 ## Vista previa: Perfil de referencia (`RTX 3060 12 GB + Ryzen 9 3900X`)
 
-> Infografías generadas con IA a partir de los ajustes reales y métricas medidas en **Vodka `v0.7.3`** (`1080p 165 Hz`):
+> Infografías generadas con IA a partir de los ajustes reales y métricas medidas en **Vodka `v0.7.3`** (`1080p 165 Hz`; perfil actualizado a `v0.7.7`):
 
 ![Configuración Vodka v0.7.3](./community/assets/rtx-3060-12gb-ryzen-3900x/vodka-settings-card.jpg)
 ![Rendimiento FPS y Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/fps-changelog-card.jpg)

@@ -16,9 +16,11 @@ Ubicación habitual: `%APPDATA%\app.skuza.vodka\launcher-config.json` (o junto a
 | `dlssInt8` | Aceleración INT8 para RTX 20/30 (`dlssg_sm86.dll`). `"m-perf"` da buen rendimiento; desactivar/null en RTX 40/50 o AMD. |
 | `rt` | `"hardware"` mantiene Hardware Ray Tracing activo. **IMPORTANTE:** en Vodka **no** poner `"off"` porque rompe la iluminación interior y quema el brillo. |
 | `mipBias` | Nitidez de texturas a media distancia. `-0.5` mejora la nitidez sin exagerar el aliasing (`0` es neutro). |
-| `subrenderWorkers` | Hilos de grabación D3D12 en CPU. **Regla en Vodka `v0.7.3`:** `6` en CPUs de `≤12` hilos, `7` en `14` hilos, `8` en `≥16` hilos (en el PC de referencia Ryzen 9 3900X de 24 hilos usa `8`). |
+| `subrenderWorkers` | Hilos de grabación D3D12 en CPU. **Regla en Vodka `v0.7.3+` / `v0.7.7`:** `6` en CPUs de `≤12` hilos, `7` en `14` hilos, `8` en `≥16` hilos (en Ryzen 9 3900X de 24 hilos usa `8`). |
+| `prepareMode` | `"full"` asegura compilación completa de shaders y pipelines en *Prepare Shaders*. |
 | `asyncCompute` | `true` activa la cola *Async Compute* real en D3D12 (`LARP_ASYNC_COMPUTE=1`), mejorando paralelismo en GPU. |
 | `weatherFix` | `true` (`LARP_WEATHER_FIX=1`) evita que el ciclo de clima dinámico se quede atascado. |
+| `rainFix` | `true` corrige los climas de lluvia y gotas cayendo en mundo abierto sin impacto real en FPS. |
 | `ultrawide` | `true` activa **VI-Ultrawide** integrado para monitores 21:9 / 32:9. Dejar `false` en 16:9. |
 | `allowTearing` | `true` permite *tearing* controlado para que funcione **VRR / G-Sync / FreeSync** en monitores 120–165 Hz+. **No poner `false` en monitores VRR.** |
 | `vsync` | `false` recomendado si usas Frame Gen + VRR para evitar latencia extra. |
@@ -43,7 +45,7 @@ Ubicación en Vodka: `%APPDATA%\app.skuza.vodka\data\7952987A\settings.ini` (o `
 | `reflex` | NVIDIA Reflex baja latencia: `off`, `on`, `boost`. Usar `boost` en NVIDIA. |
 | `motion_blur` | `off` elimina el desenfoque de movimiento. |
 | `depth_of_field` | `off` elimina el desenfoque de profundidad de campo para ver todo nítido. |
-| `vignette` / `aim_vignette` / `dark_edges` | `off` elimina el oscurecimiento en las esquinas de la pantalla al caminar, apuntar o conducir rápido. |
+| `vignette` / `aim_vignette` / `dark_edges` / `heat_haze` | `off` elimina el oscurecimiento en las esquinas de la pantalla y la distorsión por calor. |
 | `panel_scale` | Tamaño del overlay `F9` (`75%` a `200%`). `75%` ocupa el mínimo espacio posible. |
 | `first_person` | `off` o `on` (también alternable con `F7`). |
 | `exposure` *(solo LarpCity)* | Controla brillo/exposición EV. Solo acepta pasos discretos (`default`, `-2.0`, `-1.5`, `-1.0`, `-0.75`, `-0.5`, `-0.25`, `0.0`). `-0.5` evita blancos quemados en la pantalla del teléfono del juego. *(Vodka ignora esta clave en `settings.ini`).* |
@@ -54,12 +56,12 @@ Ubicación en Vodka: `%APPDATA%\app.skuza.vodka\data\7952987A\settings.ini` (o `
 
 ### Alivio de CPU en ciudad (donde más FPS se ganan en CPUs medias/bajas)
 - `crowd_density` (`0.25` a `1.0` / `default`): densidad de peatones. Bajarlo a `0.25` reduce drásticamente las llamadas de dibujo (*draws/frame*) en ciudad.
-- `traffic_density` (`0.25` a `1.0` / `default`): densidad de tráfico. `0.25` alivia mucho la CPU.
+- `traffic_density` (`25%` / `0.25` a `100%` / `default`): densidad de tráfico. `25%` alivia mucho la CPU; **`65%`** es un buen punto dulce para mantener calles con buen tráfico sin disparar los picos de *draw calls* de `default`.
 - `graphics_quality_preset` (`default`, `0`, `1`, `2`, `3`): en Vodka **no** acepta `low`, solo números o `default`. `0` es el mínimo coste de geometría.
 - `grass_lod` (`0.25` a `1.0`): detalle/densidad de pasto. `0.25` ahorra GPU/CPU sin dejar el suelo pelado.
 - `vehicle_hd_count` (`0` recomendado): cantidad de vehículos en ultra detalle. `0` es el valor nativo de Series S; subirlo a `2` penaliza bastante los FPS base.
-- `draw_scale` / `lod_scale`: dejar en `default` en Vodka (valores arbitrarios como `0.35` se ignoran y `default` mantiene limpia la distancia de visión sin casi pérdida de FPS).
-- `small_cull_threshold` (`2` o `4`) + `imposter_quality` (`default` o `low`): controlan cuándo desaparecen objetos pequeños lejanos; en `2` y `default` evita pop-in molesto cerca.
+- `draw_scale` / `lod_scale`: dejar en `default` en Vodka (valores como `0.5` deforman coches cercanos y valores arbitrarios se ignoran).
+- `small_cull_threshold` + `imposter_quality`: dejar en **`default`** para evitar que postes de farolas, luces de ciudad y objetos finos desaparezcan a media distancia.
 
 ### Texturas y nitidez (mantener altas si tienes ≥ 8–10 GB VRAM)
 - `texture_detail = default`, `texture_quality = default`, `texture_streaming_quality = default`
@@ -78,7 +80,7 @@ Mantener siempre en `default` para conservar el color turquesa real del agua y e
 ### Sombras y efectos secundarios (recortables en `low` / `off` / `0`)
 - `directional_shadow_quality = default` y `shadow_soft_shadows = default` *(en Vodka evitan sombras con forma de cuadros/escalones casi sin coste; en Larp pueden ir en `low` si hace falta).*
 - El resto de sombras (`local_shadow_quality`, `rt_directional_shadows`, `rt_local_shadows`, `rt_lod_light_shadows`, `rt_dynamic_shadows`, `shadow_alpha_shadow_quality`, `shadow_alpha_tinted_shadows`, `shadow_grass_shadows`, `shadow_long_shadows`, `shadow_particle_shadows`, `world_height_shadow_quality = 0`): poner en `low` / `off` / `0` en gama baja/media.
-- Efectos secundarios: `lighting_quality = low`, `mirror_quality = low`, `particle_quality = low`, `reflection_quality = low`, `subsurface_scatter_quality = low`, `tessellation = low`, `alpha_transmission = low`, `bvh_quality = low`, `damage_models_enabled = off`, `decal_quality = low`, `deepsurface_quality = low`, `pom_quality = low`, `fur_display_quality = low`, `hair_simulation_quality = low`, `hair_gpu_memory_budget = low`, `tree_quality = low`, `tree_tessellation_enabled = off`, `map_msaa = off`, `ssro_sample_count = 1`.
+- Efectos secundarios: `lighting_quality = default` *(dejar en `default` para evitar pop-in de luces en ciudad y pintura plana en coches)*, `mirror_quality = low`, `particle_quality = low`, `reflection_quality = low`, `subsurface_scatter_quality = low`, `tessellation = low`, `alpha_transmission = low`, `bvh_quality = low`, `damage_models_enabled = off`, `decal_quality = low`, `deepsurface_quality = low`, `pom_quality = low`, `fur_display_quality = low`, `hair_simulation_quality = low`, `hair_gpu_memory_budget = low`, `tree_quality = low`, `tree_tessellation_enabled = off`, `map_msaa = off`, `ssro_sample_count = 1`.
 - Física/resolución de agua (no afecta el color turquesa): `water_simulation_quality = low`, `water_surface_wave_sim_quality = low`, `water_tessellation_quality = low`, `water_reflection_res_x = 256`, `water_reflection_res_y = 128`.
 - `vrs_enabled = on`: Variable Rate Shading; ahorra carga de sombreado en GPU casi sin impacto visual.
 
@@ -119,8 +121,9 @@ Mantener siempre en `default` para conservar el color turquesa real del agua y e
 ## 6. Atajos dentro del juego y rutas de partidas (`saves`)
 
 ### Atajos útiles
-- **`F9`:** Panel de rendimiento (FPS base, frame time, uso de VRAM, resolución interna).
+- **`F9`:** Panel de rendimiento (FPS base, frame time, uso de VRAM, resolución interna y `Limiter:` para ver si limita CPU o GPU).
 - **`F10`:** Menú de ajustes en vivo en **Vodka** y **LarpCity** (`F1` en **Xiaohu**).
+- **`F11`:** Ocultar alertas automáticas de rendimiento en **Vodka `v0.7.7`**.
 - **`F7`:** Cambiar a vista en primera persona.
 - **`Alt + Enter`:** Alternar pantalla completa sin bordes.
 - **`F5` / `F6` / `F8` (Vodka controles M&K):** Forzar modo a pie / bloquear cursor / auto-centrado de cámara en vehículo.

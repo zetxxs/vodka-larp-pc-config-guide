@@ -4,7 +4,7 @@
 
 > **AI 어시스턴트용 모듈형 가이드** (직접 단계별 설정도 가능). 모든 Windows PC(저사양, 중사양, 고사양 — NVIDIA, AMD, Intel)에서 **Xbox Series (`1.0.2.1`)** 호환 레이어를 최적화합니다.
 
-![Vodka v0.7.3](https://img.shields.io/badge/메인%20런처-Vodka%20v0.7.3-4C00FF?style=flat-square)
+![Vodka v0.7.7](https://img.shields.io/badge/메인%20런처-Vodka%20v0.7.7-4C00FF?style=flat-square)
 ![자동 관리](https://img.shields.io/badge/커뮤니티-자동%20관리-22C55E?style=flat-square)
 ![라이선스](https://img.shields.io/badge/라이선스-MIT-825CDB?style=flat-square)
 
@@ -25,7 +25,7 @@
 | 섹션 | 내용 | 바로가기 |
 | :--- | :--- | :--- |
 | **AI 프로토콜** | 최초 질문지, PC 자동 감지, 안전 수칙 및 `REPORTE_MI_PC.md` 생성 방법 | [docs/GUIA_IA.md](./docs/GUIA_IA.md) |
-| **다운로드 및 런처** | 공식 링크(Vodka, LarpCity, Xiaohu, 런타임), 비교표 및 Vodka `v0.7.3` 주요 변경점 | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
+| **다운로드 및 런처** | 공식 링크(Vodka, LarpCity, Xiaohu, 런타임), 비교표 및 Vodka `v0.7.7` 주요 변경점 | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
 | **프로필 및 Windows** | SSD `pagefile.sys`, `nv-profile`, 오디오 끊김 해결 및 사양별/GPU별 프리셋 | [docs/PERFILES_Y_WINDOWS.md](./docs/PERFILES_Y_WINDOWS.md) |
 | **설정 사전** | `launcher-config.json` 및 `settings.ini` 모든 옵션 설명, 단축키(`F9`/`F10`/`F7`), `saves` 경로 | [docs/DICCIONARIO_AJUSTES.md](./docs/DICCIONARIO_AJUSTES.md) |
 | **검증된 모드 및 주의점** | 검증된 모드(WorldSmith, VI-DLL-Loader, VI-Ultrawide, MFG-Unlocker, OptiScaler) 및 피해야 할 설정 | [docs/MODS_Y_ERRORES.md](./docs/MODS_Y_ERRORES.md) |
@@ -36,9 +36,9 @@
 
 ## 미리보기: 기준 프로필 (`RTX 3060 12 GB + Ryzen 9 3900X`)
 
-> **Vodka `v0.7.3`** (`1080p 165 Hz`)의 실제 설정과 측정 데이터로 만든 AI 인포그래픽:
+> **Vodka `v0.7.7`** (`1080p 165 Hz`)의 실제 설정과 측정 데이터로 만든 AI 인포그래픽:
 
-![Vodka v0.7.3 설정 카드](./community/assets/rtx-3060-12gb-ryzen-3900x/ko/vodka-settings-card.png)
+![Vodka v0.7.7 설정 카드](./community/assets/rtx-3060-12gb-ryzen-3900x/ko/vodka-settings-card.png)
 ![FPS 및 변경 로그 카드](./community/assets/rtx-3060-12gb-ryzen-3900x/ko/fps-changelog-card.png)
 
 👉 **[이 PC의 전체 프로필, 설정 파일 및 테스트된 모드 보기](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**

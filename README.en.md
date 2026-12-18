@@ -4,7 +4,7 @@
 
 > **Modular guide ready for your AI assistant** (or step-by-step manual setup) to optimize the **Xbox Series (`1.0.2.1`)** compatibility layer on any Windows PC (low-end, mid-range, or high-end — NVIDIA, AMD, and Intel).
 
-![Vodka v0.7.3](https://img.shields.io/badge/Main%20Launcher-Vodka%20v0.7.3-4C00FF?style=flat-square)
+![Vodka v0.7.7](https://img.shields.io/badge/Main%20Launcher-Vodka%20v0.7.7-4C00FF?style=flat-square)
 ![Moderation](https://img.shields.io/badge/Community-Auto%20Moderated-22C55E?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-825CDB?style=flat-square)
 
@@ -25,20 +25,20 @@
 | Section | What's inside | Direct link |
 | :--- | :--- | :--- |
 | **AI Protocol** | First-time questionnaire, automatic PC detection, golden rules, and `REPORTE_MI_PC.md` generation | [docs/GUIA_IA.md](./docs/GUIA_IA.md) |
-| **Downloads & Launchers** | Official links (Vodka, LarpCity, Xiaohu, runtimes), comparison table, and Vodka `v0.7.3` highlights | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
+| **Downloads & Launchers** | Official links (Vodka, LarpCity, Xiaohu, runtimes), comparison table, and Vodka `v0.7.7` highlights | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
 | **Profiles & Windows** | `pagefile.sys` on SSD, `nv-profile`, crackle-free audio, and exact presets for low, mid, high-end, AMD & Intel PCs | [docs/PERFILES_Y_WINDOWS.md](./docs/PERFILES_Y_WINDOWS.md) |
 | **Settings Dictionary** | Every option in `launcher-config.json` and `settings.ini`, hotkeys (`F9`/`F10`/`F7`), and `saves` paths | [docs/DICCIONARIO_AJUSTES.md](./docs/DICCIONARIO_AJUSTES.md) |
 | **Tested Mods & Pitfalls** | Verified mods (WorldSmith, VI-DLL-Loader, VI-Ultrawide, MFG-Unlocker, OptiScaler) and mistakes NOT to repeat | [docs/MODS_Y_ERRORES.md](./docs/MODS_Y_ERRORES.md) |
-| **Vodka Templates** | Ready-to-adapt base files: `launcher-config.example.json` and `settings.example.ini` | [presets/vodka/](./presets/vodka/) |
+| **Vodka Templates (NVIDIA / AMD)** | Ready-to-adapt base files: `launcher-config.example.json` and `settings.example.ini` | [presets/vodka/](./presets/vodka/) |
 | **Community & Changelogs** | Real PCs & GPUs tested by the community with their FPS and changelogs | [community/README.md](./community/README.md) |
 
 ---
 
 ## Preview: Reference Profile (`RTX 3060 12 GB + Ryzen 9 3900X`)
 
-> AI-generated visual cards based on real settings and measured metrics on **Vodka `v0.7.3`** (`1080p 165 Hz`):
+> AI-generated visual cards based on real settings and measured metrics on **Vodka `v0.7.7`** (`1080p 165 Hz`):
 
-![Vodka v0.7.3 Config](./community/assets/rtx-3060-12gb-ryzen-3900x/en/vodka-settings-card.png)
+![Vodka v0.7.7 Config](./community/assets/rtx-3060-12gb-ryzen-3900x/en/vodka-settings-card.png)
 ![FPS & Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/en/fps-changelog-card.png)
 
 👉 **[View full profile, configs, and tested mods for this PC](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**

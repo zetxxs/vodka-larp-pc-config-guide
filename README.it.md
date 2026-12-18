@@ -4,7 +4,7 @@
 
 > **Guida modulare pronta per la tua IA** (o passo dopo passo) per ottimizzare il layer di compatibilità **Xbox Series (`1.0.2.1`)** su qualsiasi PC Windows (fascia bassa, media o alta — NVIDIA, AMD e Intel).
 
-![Vodka v0.7.3](https://img.shields.io/badge/Launcher%20Principale-Vodka%20v0.7.3-4C00FF?style=flat-square)
+![Vodka v0.7.7](https://img.shields.io/badge/Launcher%20Principale-Vodka%20v0.7.7-4C00FF?style=flat-square)
 ![Moderazione](https://img.shields.io/badge/Community-Moderazione%20Automatica-22C55E?style=flat-square)
 ![Licenza](https://img.shields.io/badge/Licenza-MIT-825CDB?style=flat-square)
 
@@ -25,7 +25,7 @@
 | Sezione | Cosa troverai | Link diretto |
 | :--- | :--- | :--- |
 | **Protocollo IA** | Questionario iniziale, rilevamento automatico del PC, regole d'oro e generazione di `REPORTE_MI_PC.md` | [docs/GUIA_IA.md](./docs/GUIA_IA.md) |
-| **Download & Launcher** | Link ufficiali (Vodka, LarpCity, Xiaohu, runtime), confronto e novità di Vodka `v0.7.3` | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
+| **Download & Launcher** | Link ufficiali (Vodka, LarpCity, Xiaohu, runtime), confronto e novità di Vodka `v0.7.7` | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
 | **Profili & Windows** | `pagefile.sys` su SSD, `nv-profile`, audio senza scatti e preset per PC fascia bassa, media, alta, AMD e Intel | [docs/PERFILES_Y_WINDOWS.md](./docs/PERFILES_Y_WINDOWS.md) |
 | **Dizionario Impostazioni** | Significato di ogni opzione in `launcher-config.json` e `settings.ini`, tasti (`F9`/`F10`/`F7`) e `saves` | [docs/DICCIONARIO_AJUSTES.md](./docs/DICCIONARIO_AJUSTES.md) |
 | **Mod Testate & Errori** | Mod verificate (WorldSmith, VI-DLL-Loader, VI-Ultrawide, MFG-Unlocker, OptiScaler) ed errori da evitare | [docs/MODS_Y_ERRORES.md](./docs/MODS_Y_ERRORES.md) |
@@ -36,9 +36,9 @@
 
 ## Anteprima: Profilo di riferimento (`RTX 3060 12 GB + Ryzen 9 3900X`)
 
-> Infografiche generate con IA dai parametri reali e dai dati misurati su **Vodka `v0.7.3`** (`1080p 165 Hz`):
+> Infografiche generate con IA dai parametri reali e dai dati misurati su **Vodka `v0.7.7`** (`1080p 165 Hz`):
 
-![Configurazione Vodka v0.7.3](./community/assets/rtx-3060-12gb-ryzen-3900x/it/vodka-settings-card.png)
+![Configurazione Vodka v0.7.7](./community/assets/rtx-3060-12gb-ryzen-3900x/it/vodka-settings-card.png)
 ![Prestazioni FPS e Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/it/fps-changelog-card.png)
 
 👉 **[Vedi profilo completo, config e mod testate di questo PC](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**

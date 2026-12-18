@@ -4,7 +4,7 @@
 
 > **专为你的 AI 助手打造的模块化指南**（也支持手动逐步配置），用于在任意 Windows PC（低配、中配或高配 — NVIDIA、AMD、Intel）上优化 **Xbox Series (`1.0.2.1`)** 兼容层。
 
-![Vodka v0.7.3](https://img.shields.io/badge/主力启动器-Vodka%20v0.7.3-4C00FF?style=flat-square)
+![Vodka v0.7.7](https://img.shields.io/badge/主力启动器-Vodka%20v0.7.7-4C00FF?style=flat-square)
 ![自动审核](https://img.shields.io/badge/社区-自动审核已开启-22C55E?style=flat-square)
 ![协议](https://img.shields.io/badge/协议-MIT-825CDB?style=flat-square)
 
@@ -25,7 +25,7 @@
 | 模块 | 内容说明 | 直达链接 |
 | :--- | :--- | :--- |
 | **AI 操作协议** | 首次提问清单、PC 自动检测、安全铁律与生成 `REPORTE_MI_PC.md` | [docs/GUIA_IA.md](./docs/GUIA_IA.md) |
-| **下载与启动器** | 官方下载链接（Vodka、LarpCity、Xiaohu、运行库）、对比表与 Vodka `v0.7.3` 更新亮点 | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
+| **下载与启动器** | 官方下载链接（Vodka、LarpCity、Xiaohu、运行库）、对比表与 Vodka `v0.7.7` 更新亮点 | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
 | **配置方案与系统** | SSD 虚拟内存 `pagefile.sys`、`nv-profile`、音频防爆音，以及 8G/12G/16G+ 显存、AMD、Intel 预设 | [docs/PERFILES_Y_WINDOWS.md](./docs/PERFILES_Y_WINDOWS.md) |
 | **参数词典** | `launcher-config.json` 与 `settings.ini` 逐项解析、快捷键（`F9`/`F10`/`F7`）及存档 `saves` 路径 | [docs/DICCIONARIO_AJUSTES.md](./docs/DICCIONARIO_AJUSTES.md) |
 | **已测 Mod 与避坑** | 已验证 Mod（WorldSmith、VI-DLL-Loader、VI-Ultrawide、MFG-Unlocker、OptiScaler）与常见踩坑清单 | [docs/MODS_Y_ERRORES.md](./docs/MODS_Y_ERRORES.md) |
@@ -36,9 +36,9 @@
 
 ## 参考配置预览（`RTX 3060 12 GB + Ryzen 9 3900X`）
 
-> 基于 **Vodka `v0.7.3`**（`1080p 165 Hz`）真实设置与实测数据生成的 AI 信息图：
+> 基于 **Vodka `v0.7.7`**（`1080p 165 Hz`）真实设置与实测数据生成的 AI 信息图：
 
-![Vodka v0.7.3 配置卡片](./community/assets/rtx-3060-12gb-ryzen-3900x/zh-CN/vodka-settings-card.png)
+![Vodka v0.7.7 配置卡片](./community/assets/rtx-3060-12gb-ryzen-3900x/zh-CN/vodka-settings-card.png)
 ![帧率与更新日志卡片](./community/assets/rtx-3060-12gb-ryzen-3900x/zh-CN/fps-changelog-card.png)
 
 👉 **[查看该配置的完整参数、设置文件与已测 Mod](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**

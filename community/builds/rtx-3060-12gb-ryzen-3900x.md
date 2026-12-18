@@ -19,17 +19,17 @@ Primer perfil de referencia del repositorio, probado en sesiones reales comparan
 - **Mando:** Xbox XInput
 
 ## 2. Launcher y Perfil Base
-- **Launcher principal:** **Vodka `v0.7.3`** (probado también en LarpCity `v1.3.1` y Xiaohu `v3.2.4`)
+- **Launcher principal:** **Vodka `v0.7.7`** (probado también en LarpCity `v1.3.1` y Xiaohu `v3.2.4`)
 - **Perfil de consola:** `series-s` (3,977 MB stream budget nativo)
 - **NVIDIA Shader Heap (`nv-profile`):** `2048 MiB` (`0x80000000`)
 
 ## 3. Rendimiento Observado
-- **Ciudad densa (`~6,000–9,100 draws/frame`):** **20.8–24.2 FPS base** (`~41–48 ms/frame`, CPU `7–10 ms`, GPU `80–95%`) → **~42–48 FPS** con `XeSS FG 2x` (o ~65–72 FPS con `MVFG 3x` en LarpCity).
+- **Ciudad densa (tráfico `65%`):** **20–26 FPS base** (`~44–52 FPS` con `XeSS FG 2x`, 0 pausas en XeLL). *(Con `traffic_density = default` sube a `5,000–15,352` draw calls/frame por cuello de CPU en 3900X: `20.4–25.8 FPS` base).*
 - **Zonas ligeras / exteriores:** **28–30 FPS base** (topado por perfil / CPU).
-- **Uso de VRAM:** **6.5–7.7 GB / 11.35 GB** disponibles (sin saturación de VRAM).
-- **Pipelines:** `0 dropped without a host pipeline` una vez completada la caché de shaders.
+- **Uso de VRAM:** **5.85–7.5 GB / 11.35 GB** disponibles (sin saturación de VRAM).
+- **Pipelines:** `0 dropped without a host pipeline` una vez completada la caché de shaders (`25,758` shaders/pipelines listos).
 
-## 4. Configuración Activa (Vodka `v0.7.3`)
+## 4. Configuración Activa (Vodka `v0.7.7`)
 
 ### `launcher-config.json` (sección `launch`)
 ```json
@@ -40,21 +40,28 @@ Primer perfil de referencia del repositorio, probado en sesiones reales comparan
   "streamBudget": null,
   "cardBudget": null,
   "keptMipsMb": null,
+  "ultimateEdition": true,
+  "viceCityPack": true,
   "dlssPreset": "E",
   "dlssInt8": "m-perf",
   "rt": "hardware",
   "mipBias": -0.5,
   "subrenderWorkers": 8,
   "lazyPipelines": false,
+  "prepareMode": "full",
   "perfOverlay": false,
   "hidePipelineBanner": false,
   "autoMinimize": true,
   "gameLanguage": "auto",
   "ultrawide": false,
+  "disableNativeMods": false,
   "allowTearing": true,
   "vsync": false,
   "asyncCompute": true,
   "weatherFix": true,
+  "rainFix": true,
+  "gpuCrashDiagnostics": false,
+  "dsInput": "auto",
   "dsTriggers": false,
   "dsHaptics": false,
   "dstorageCacheGb": null,
@@ -78,16 +85,17 @@ depth_of_field = off
 vignette = off
 aim_vignette = off
 dark_edges = off
+heat_haze = off
 upscaler_sharpening = 0.7
 panel_scale = 75%
 first_person = off
+traffic_density = 65%
 
 [untested]
 manual_mip_bias = -0.5
 decoration_resolution_shift = 0
 graphics_quality_preset = 0
-crowd_density = 0.25
-traffic_density = 0.25
+crowd_density = 25%
 grass_lod = 0.25
 vehicle_hd_count = 0
 directional_screen_space_shadow_quality = 0
@@ -133,12 +141,13 @@ vrs_enabled = on
 - **`[2026-12-09 / 12-12]`** — Actualización a LarpCity `v1.3.1` y Xiaohu `v3.2.4`, alineando ajustes gráficos: recortar `crowd_density` y `traffic_density` a `0.25` redujo draws/frame en el Ryzen 3900X; mantener agua/volumétricos/GI en `default` conservó el color turquesa del agua.
 - **`[2026-12-13]`** — Migración a **Vodka `v0.7.0`** como launcher principal (`series-s`, `rt: "hardware"`, `asyncCompute: true`, `weatherFix: true`, `dlssInt8: "m-perf"`). Se cambió de `FSR FG 2x` a **`XeSS FG 2x`** por mejor estabilidad visual en RTX 3060 sin usar `MFGUnlocker`.
 - **`[2026-12-14]`** — Actualización a **Vodka `v0.7.3`**: se subió `subrenderWorkers` de `6` a `8` siguiendo el nuevo perfil por hilos (`≥16T = 8`) con planificación por demanda (`PriorityMode::Demand`), mejorando suavidad y latencia de cola.
+- **`[2026-12-16 / 12-18]`** — Actualización a **Vodka `v0.7.7`** (`prepareMode: "full"`, `rainFix: true`) y **WorldSmith `v2026.12.17`** (`worldsmith.asi`). Se ajustó `traffic_density = 65%` (equilibrio entre calles vivas y CPU del 3900X) y se restauraron `small_cull_threshold`, `imposter_quality`, `lighting_quality`, `lod_scale`, `volumetrics_*`, `directional_shadow_quality` y `shadow_soft_shadows` a `default` para eliminar el pop-in de farolas/luces en puentes, deformación de coches cercanos y sombras cuadriculadas.
 
 ## 6. Resumen: Qué SÍ funcionó y Qué NO funcionó
 
 ### Qué SÍ funcionó
-- Usar **Vodka `v0.7.3`** con perfil `series-s`, `asyncCompute: true`, `dlssInt8: "m-perf"` y `XeSS FG 2x` (`frame_rate = 60`, `reflex = boost`).
-- Recortar carga CPU/secundaria (`crowd_density = 0.25`, `traffic_density = 0.25`, `vehicle_hd_count = 0`, `graphics_quality_preset = 0`, sombras/reflejos en `low`/`off`, `vrs_enabled = on`) dejando **texturas, agua, nubes e iluminación global en `default`**.
+- Usar **Vodka `v0.7.7`** con perfil `series-s`, `asyncCompute: true`, `weatherFix: true`, `rainFix: true`, `dlssInt8: "m-perf"` y `XeSS FG 2x` (`frame_rate = 60`, `reflex = boost`).
+- Recortar carga CPU/secundaria (`crowd_density = 25%`, `traffic_density = 65%`, `vehicle_hd_count = 0`, `graphics_quality_preset = 0`, sombras/reflejos secundarios en `low`/`off`, `vrs_enabled = on`) dejando **texturas, agua, volumétricos, iluminación global, `lod_scale`, `small_cull_threshold` e `imposter_quality` en `default`**.
 - Mantener `allowTearing: true` para VRR en monitor de `165 Hz`.
 - Usar salida de audio directa (USB/Realtek a `48,000 Hz`) en lugar de capas virtuales (como *SteelSeries Sonar*) para reducir cortes/chasquidos de audio.
 
@@ -155,7 +164,7 @@ vrs_enabled = on
 
 | Mod / Herramienta | Versión | Estado | Notas en este hardware |
 | :--- | :--- | :--- | :--- |
-| **WorldSmith Trainer VI** | `v2026.12.11` | ✅ Estable | Funciona en Vodka, LarpCity y Xiaohu (`F8` / `RB + Cruceta Izquierda`). Colocar solo en `mods\` (en Vodka dejar `DLL_Loader\dlls\` vacío para no duplicar). *Nota: el repo original en GitHub fue eliminado (404).* |
+| **WorldSmith Trainer VI** | `v2026.12.17` | ✅ Estable | Funciona en Vodka, LarpCity y Xiaohu (`F8`/`F4` o `RB + Cruceta Izquierda`). Repo oficial actual: `git.gtahub.st/WorldSmith/WorldSmithTrainerVI`. En Vodka usar `worldsmith.asi` dentro de `mods\` y dejar `DLL_Loader\dlls\` vacío. |
 | **VI-DLL-Loader (`winmm.dll` proxy)** | `v0.1.0` | ✅ Estable | Proxy limpio de 23 funciones hacia `System32\winmm.dll`. Ya no hace falta para WorldSmith en Vodka `v0.7.x` porque `mods\` lo carga directo. |
 | **VI-Ultrawide** | Integrado en Vodka | ✅ Integrado | Viene dentro de `vodka.exe` para monitores 21:9 / 32:9. En 16:9 dejar apagado (`ultrawide: false`). |
 | **Universal MFG-Unlocker + Streamline** | `v1.7.3` | ❌ Descartado en RTX 3060 | Causó frame times `>100 ms` (~9 FPS) en RTX 3060 12 GB por buffers extra y competencia de VRAM/cómputo. Recomendado solo en RTX 40+. |

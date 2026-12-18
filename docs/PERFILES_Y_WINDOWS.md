@@ -34,44 +34,71 @@ Antes de abrir el juego por primera vez, verifica estos 6 puntos:
 
 ---
 
-## 2. Perfiles adaptativos según el PC
+## 2. Perfiles adaptativos según el PC (NVIDIA vs AMD)
 
-### Perfil A: PC ajustado / Gama entrada (`8 GB VRAM` y/o `16 GB RAM`)
-- **Launcher sugerido:** **Xiaohu** (`PLAY_16GB.cmd` o `Mode 7 LOW SPEC`) o **Vodka** (con `PC Setup`).
-- **Consola base:** `series-s` (3,977 MB stream budget nativo).
+### 2A. Perfiles NVIDIA GeForce RTX
+> Plantilla base recomendada: [`presets/vodka/nvidia/`](../presets/vodka/nvidia/)
+
+#### Perfil NVIDIA A: Gama entrada (`8 GB VRAM` y/o `16 GB RAM`)
+- **Launcher sugerido:** **Vodka** (con `PC Setup` + `nv-profile --mb 1024`) o **Xiaohu** (`PLAY_16GB.cmd` / `Mode 7 LOW SPEC`).
+- **Consola base:** `series-s` (`3,977 MB` stream budget nativo).
 - **Resolución:** `1920x1080` (1080p).
-- **Stream Budget (`streamBudget`):** `2000` o `2500` MB (evita desbordar la VRAM de 8 GB; en Xiaohu Mode 7 es automático).
+- **Stream Budget (`streamBudget`):** `2000` o `2500` MB (evita desbordar la VRAM de 8 GB).
 - **NVIDIA Shader Heap:** `1024` MB (`nv-profile --mb 1024`).
-- **Upscaler:** `dlss` (NVIDIA) o `fsr` (AMD/Intel), modo `balanced` o `performance`, sharpening `0.6–0.7`.
-- **Frame Generation:** `off` si tiene 16 GB RAM y va justo de memoria (para no consumir VRAM extra), o máximo `2x` (`fsr` o `xess`).
-- **Densidad y calidad:** `crowd_density = 0.25`, `traffic_density = 0.25`, `graphics_quality_preset = 0`, `vehicle_hd_count = 0`, todo en `low`/`off` **excepto** texturas y agua/nubes (mantener en `default`).
+- **Upscaler:** `dlss`, modo `balanced` o `performance`, Preset `E`, `upscaler_sharpening = 0.6–0.7`.
+- **Frame Generation:** `off` si tienes 16 GB RAM y vas justo de memoria, o `2x` con `frame_generator = xess` (o `fsr`).
+- **Densidad y calidad:** `crowd_density = 25%`, `traffic_density = 25%` (o `65%` si tu CPU va sobrado), `graphics_quality_preset = 0`, `vehicle_hd_count = 0`, sombras/reflejos secundarios en `low`/`off` **excepto** texturas, agua, volumétricos, `lod_scale`, `lighting_quality`, `small_cull_threshold` e `imposter_quality` (mantener en `default`).
 
-### Perfil B: PC gama media (`10–12 GB VRAM`, `24–32 GB RAM` — *ej. RTX 3060 12 GB / 3060 Ti / 3070 / 4060 Ti*)
-- **Launcher sugerido:** **Vodka** (o **LarpCity** si quieres `mvfg 3x` nativo).
+#### Perfil NVIDIA B: Gama media (`10–12 GB VRAM`, `24–32 GB RAM` — *ej. RTX 3060 12 GB / 3060 Ti / 3070 / 4060 Ti*)
+- **Launcher sugerido:** **Vodka `v0.7.7`** (o **LarpCity** si quieres `mvfg 3x` nativo).
 - **Consola base:** `series-s`.
 - **Resolución:** `1920x1080` (o `2560x1440` usando `balanced`).
-- **Stream Budget:** `null` / `default` (usa los 3,977 MB nativos sin recortar texturas).
+- **Stream Budget:** `null` / `default` (usa los `3,977 MB` nativos sin recortar texturas).
 - **NVIDIA Shader Heap:** `2048` MB (`nv-profile --mb 2048`).
 - **Upscaler:** `dlss`, modo `quality` (renderiza a 720p y reconstruye a 1080p con gran nitidez), Preset `E`, `upscaler_sharpening = 0.7`, `dlssInt8 = "m-perf"` (en RTX 20/30).
 - **Frame Generation:**
-  - En **Vodka con RTX 20/30:** `frame_generator = xess` o `fsr` a `2x` (`frame_rate = 60`, `reflex = boost`). *(Nota: no usar `useMfgUnlocker = true` en RTX 3060 si causa frame times >100 ms).*
+  - En **Vodka con RTX 20/30:** `frame_generator = xess` a `2x` (`frame_rate = 60`, `reflex = boost`). *(Mejor calidad visual y menos ghosting al conducir que `fsr`; no usar `useMfgUnlocker = true` en RTX 3060 si causa frame times >100 ms, ni activar Reflex 2 Frame Warp porque es incompatible con XeSS/FSR FG).*
   - En **Vodka con RTX 40:** `frame_generator = dlss` a `2x`.
   - En **LarpCity/Xiaohu con monitor 120–165 Hz:** `mvfg` a `3x` funciona muy bien.
-- **Calidad:** `crowd_density = 0.25`, `traffic_density = 0.25`, `graphics_quality_preset = 0`, `vehicle_hd_count = 0`, sombras/reflejos secundarios en `low`/`off`, **texturas y color del agua/nubes en `default`** + `manual_mip_bias = -0.5`.
+- **Calidad:** `crowd_density = 25%`, `traffic_density = 65%` (equilibrio entre calles vivas y CPU; bajar a `25%` para máximos FPS), `graphics_quality_preset = 0`, `vehicle_hd_count = 0`, sombras/reflejos secundarios en `low`/`off`, **texturas, color del agua, volumétricos, `lod_scale`, `lighting_quality`, `small_cull_threshold` e `imposter_quality` en `default`** + `manual_mip_bias = -0.5`.
 
-### Perfil C: PC gama alta / Entusiasta (`16 GB+ VRAM`, `32 GB+ RAM`, *RTX 4080/4090/5070 Ti/5080/5090 o RX 7900 XTX / 9070 XT*, CPU moderna *X3D / i7 / i9*)
-- **Launcher sugerido:** **Vodka** (o **Xiaohu** en AMD).
-- **Consola base:** `series-x` (perfil de 6,236 MB stream budget nativo y mayor fidelidad base).
-- **Resolución:** `2560x1440` o `3840x2160` (o `3440x1440` con `ultrawide: true` en Vodka).
+#### Perfil NVIDIA C: Gama alta / Entusiasta (`16 GB+ VRAM`, `32 GB+ RAM`, *RTX 4080/4090/5070 Ti/5080/5090*, CPU moderna *X3D / i7 / i9*)
+- **Launcher sugerido:** **Vodka `v0.7.7`**.
+- **Consola base:** `series-x` (perfil de `6,236 MB` stream budget nativo y mayor fidelidad base).
+- **Resolución:** `2560x1440` o `3840x2160` (o `3440x1440` con `ultrawide: true`).
 - **Stream Budget:** `null` / `default`.
 - **NVIDIA Shader Heap:** `2048` MB (`nv-profile --mb 2048`).
-- **Upscaler:** `dlss` (NVIDIA) o `fsr` (AMD), modo `quality` (o `native` / DLAA en 1080p/1440p si sobra GPU).
+- **Upscaler:** `dlss`, modo `quality` (o `native` / DLAA en 1080p/1440p si sobra GPU).
 - **Frame Generation:**
   - **RTX 50:** `dlss` nativo `2x` a `4x` (o `6x` en 12 GB+ si el monitor es 240 Hz+).
   - **RTX 40:** `dlss` nativo `2x` (o `3x`–`4x` activando `MFG Unlocker`).
-  - **AMD RX 7900 / 9070:** `fsr` `2x` (o `mvfg` en Larp/Xiaohu).
-- **Calidad:** `ray_reconstruction = on` (opcional en NVIDIA 40/50 si no penaliza mucho), `crowd_density` y `traffic_density` en `0.75` o `1.0` (`default`), `graphics_quality_preset = 1` o `default`, sombras/reflejos en `default`.
+- **Calidad:** `ray_reconstruction = on` (opcional en RTX 40/50 si no penaliza mucho), `crowd_density` y `traffic_density` en `75%` o `default`, `graphics_quality_preset = 1` o `default`, sombras/reflejos en `default`.
 
-### Notas para AMD Radeon (RDNA 2/3/4) e Intel Arc
-- **AMD Radeon:** usa `upscaler = fsr` y `frame_generator = fsr` (`2x`), y deja todas las opciones de NVIDIA (`dlss`, `reflex`, `dlssInt8`, `useMfgUnlocker`) desactivadas. En **Xiaohu** puedes activar **AMD Radeon Anti-Lag 2** (`antilag2 = on` o en menú `F1`). Si una RX 6000 o RX 9000 se congela compilando shaders de cristales de autos, añade la variable de entorno `LARP_AMD_GLASS_PREPASS=0`.
-- **Intel Arc (serie A / B):** usa `series-s`, `upscaler = fsr` y `frame_generator = fsr` (`2x`) o `mvfg`.
+---
+
+### 2B. Perfiles AMD Radeon (RX 6000 / 7000 / 9000 — RDNA 2/3/4)
+> Plantilla base recomendada: [`presets/vodka/amd/`](../presets/vodka/amd/)
+
+- **Launcher sugerido:** **Xiaohu** *(muy afinado en Radeon con **AMD Radeon Anti-Lag 2**)* o **Vodka `v0.7.7`** (con el preset `amd/` y `LARP_ALIAS_SHARE=1` opcional si buscas ahorrar VRAM).
+- **Regla clave en AMD:** dejar desactivadas todas las opciones de NVIDIA (`dlssPreset: ""`, `dlssInt8: null`, `useMfgUnlocker: false`, `reflex = off`, `ray_reconstruction = off`).
+- **Fix si se congela compilando shaders de cristales (RX 6000 / RX 9000):** añadir la variable de entorno `LARP_AMD_GLASS_PREPASS=0`.
+
+#### Perfil AMD A: Gama entrada (`8 GB VRAM` y/o `16 GB RAM` — *ej. RX 6600 / 6600 XT / 7600*)
+- **Consola base:** `series-s`, `streamBudget = 2000` o `2500` MB (`1920x1080`).
+- **Upscaler y Frame Gen:** `upscaler = fsr`, `upscaler_mode = balanced` o `performance`, `upscaler_sharpening = 0.7`; `frame_generator = off` (si vas justo con 16 GB RAM) o `fsr` `2x`.
+- **Densidad y calidad:** `crowd_density = 25%`, `traffic_density = 25%` (o `50%`–`65%` si sobra CPU), `graphics_quality_preset = 0`, `vehicle_hd_count = 0`, mantener texturas, agua, volumétricos, `lod_scale`, `lighting_quality`, `small_cull_threshold` e `imposter_quality` en `default`.
+
+#### Perfil AMD B: Gama media (`10–12 GB VRAM`, `24–32 GB RAM` — *ej. RX 6700 XT / 6750 XT / 7700 XT*)
+- **Consola base:** `series-s`, `streamBudget = null` / `default` (`1920x1080` o `2560x1440`).
+- **Upscaler y Frame Gen:** `upscaler = fsr`, `upscaler_mode = quality`, `upscaler_sharpening = 0.7`; `frame_generator = fsr` `2x` (o `mvfg` en Xiaohu/LarpCity; en **Xiaohu** activar **Anti-Lag 2** en menú `F1`).
+- **Densidad y calidad:** `crowd_density = 25%`, `traffic_density = 65%`, `graphics_quality_preset = 0`, `vehicle_hd_count = 0`, sombras/reflejos secundarios en `low`/`off`, texturas y agua/nubes en `default` + `manual_mip_bias = -0.5`.
+
+#### Perfil AMD C: Gama alta (`16 GB+ VRAM`, `32 GB+ RAM` — *ej. RX 6800 XT / 7800 XT / 7900 XT / 7900 XTX / 9070 XT*)
+- **Consola base:** `series-x` (`2560x1440` o `3840x2160` / `3440x1440` ultrawide).
+- **Upscaler y Frame Gen:** `upscaler = fsr`, `upscaler_mode = quality` (o `native`); `frame_generator = fsr` `2x` (o `mvfg` en Xiaohu/LarpCity).
+- **Calidad:** `crowd_density` y `traffic_density` en `75%` o `default`, `graphics_quality_preset = 1` o `default`, sombras/reflejos en `default`.
+
+---
+
+### 2C. Notas para Intel Arc (Serie A / B)
+- **Intel Arc:** usar `series-s`, `upscaler = fsr` (o `xess` si el launcher lo soporta como upscaler), `frame_generator = xess` o `fsr` (`2x`) o `mvfg` en Xiaohu/LarpCity, sin opciones específicas de NVIDIA.

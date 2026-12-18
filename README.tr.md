@@ -4,7 +4,7 @@
 
 > **Yapay zeka asistanınızla kullanmaya hazır modüler rehber** (veya adım adım manuel kurulum). Herhangi bir Windows PC'de (düşük, orta veya üst düzey — NVIDIA, AMD ve Intel) **Xbox Series (`1.0.2.1`)** uyumluluk katmanını optimize eder.
 
-![Vodka v0.7.3](https://img.shields.io/badge/Ana%20Başlatıcı-Vodka%20v0.7.3-4C00FF?style=flat-square)
+![Vodka v0.7.7](https://img.shields.io/badge/Ana%20Başlatıcı-Vodka%20v0.7.7-4C00FF?style=flat-square)
 ![Moderasyon](https://img.shields.io/badge/Topluluk-Otomatik%20Moderasyon-22C55E?style=flat-square)
 ![Lisans](https://img.shields.io/badge/Lisans-MIT-825CDB?style=flat-square)
 
@@ -25,7 +25,7 @@
 | Bölüm | İçerik | Doğrudan Bağlantı |
 | :--- | :--- | :--- |
 | **AI Protokolü** | İlk kurulum anketi, otomatik PC algılama, altın kurallar ve `REPORTE_MI_PC.md` oluşturma | [docs/GUIA_IA.md](./docs/GUIA_IA.md) |
-| **İndirmeler ve Başlatıcılar** | Resmi bağlantılar (Vodka, LarpCity, Xiaohu, runtime'lar), karşılaştırma ve Vodka `v0.7.3` yenilikleri | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
+| **İndirmeler ve Başlatıcılar** | Resmi bağlantılar (Vodka, LarpCity, Xiaohu, runtime'lar), karşılaştırma ve Vodka `v0.7.7` yenilikleri | [docs/DESCARGAS_Y_LAUNCHERS.md](./docs/DESCARGAS_Y_LAUNCHERS.md) |
 | **Profiller ve Windows** | SSD üzerinde `pagefile.sys`, `nv-profile`, kesintisiz ses ve giriş/orta/üst seviye, AMD & Intel profilleri | [docs/PERFILES_Y_WINDOWS.md](./docs/PERFILES_Y_WINDOWS.md) |
 | **Ayarlar Sözlüğü** | `launcher-config.json` ve `settings.ini` içindeki tüm ayarlar, kısayollar (`F9`/`F10`/`F7`) ve `saves` yolları | [docs/DICCIONARIO_AJUSTES.md](./docs/DICCIONARIO_AJUSTES.md) |
 | **Test Edilen Modlar ve Hatalar** | Doğrulanmış modlar (WorldSmith, VI-DLL-Loader, VI-Ultrawide, MFG-Unlocker, OptiScaler) ve kaçınılması gereken hatalar | [docs/MODS_Y_ERRORES.md](./docs/MODS_Y_ERRORES.md) |
@@ -36,9 +36,9 @@
 
 ## Önizleme: Referans Profil (`RTX 3060 12 GB + Ryzen 9 3900X`)
 
-> **Vodka `v0.7.3`** (`1080p 165 Hz`) üzerindeki gerçek ayarlar ve ölçülen değerlerle yapay zeka tarafından oluşturulmuş infografikler:
+> **Vodka `v0.7.7`** (`1080p 165 Hz`) üzerindeki gerçek ayarlar ve ölçülen değerlerle yapay zeka tarafından oluşturulmuş infografikler:
 
-![Vodka v0.7.3 Ayarları](./community/assets/rtx-3060-12gb-ryzen-3900x/tr/vodka-settings-card.png)
+![Vodka v0.7.7 Ayarları](./community/assets/rtx-3060-12gb-ryzen-3900x/tr/vodka-settings-card.png)
 ![FPS ve Changelog](./community/assets/rtx-3060-12gb-ryzen-3900x/tr/fps-changelog-card.png)
 
 👉 **[Bu PC'nin tam profilini, config dosyalarını ve test edilen modlarını görüntüle](./community/builds/rtx-3060-12gb-ryzen-3900x.md)**
